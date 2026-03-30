@@ -1,0 +1,35 @@
+import { REVIEWS, BRAND } from '../constants';
+import ReviewCard from '../components/ReviewCard';
+import FadeIn from '../components/FadeIn';
+
+const StarIcon = () => (
+  <svg style={{ width: 18, height: 18, fill: '#f5a623' }} viewBox="0 0 20 20">
+    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+  </svg>
+);
+
+const Reviews = () => (
+  <section id="reviews" style={{ padding: '52px 0', background: '#fff' }}>
+    <div className="bk-container">
+      <FadeIn>
+        <h2 className="h-sec" style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: 600, color: '#00211a', textAlign: 'center', marginBottom: 10 }}>
+          What Our Guests Say
+        </h2>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 36 }}>
+          <div style={{ display: 'flex' }}>{Array.from({ length: 5 }).map((_, i) => <StarIcon key={i} />)}</div>
+          <span style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 24, fontWeight: 600, color: '#00211a' }}>{BRAND.rating}</span>
+          <span style={{ fontFamily: "'Jost',sans-serif", fontSize: 13, color: '#4d2a05' }}>· {BRAND.reviewCount} Google reviews</span>
+        </div>
+      </FadeIn>
+      <div className="reviews-grid">
+        {REVIEWS.map((review, i) => (
+          <FadeIn key={review.name} delay={i * 0.1}>
+            <ReviewCard {...review} />
+          </FadeIn>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+export default Reviews;

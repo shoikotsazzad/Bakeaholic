@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #00211a;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+  img { max-width: 100%; display: block; }
+}
+
+/* ── Hover & transition animations ── */
+
+/* Product / Occasion cards */
+.bk-card {
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s ease;
+  border-radius: 4px;
+}
+.bk-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.10);
+}
+.bk-card:hover img {
+  transform: scale(1.04);
+}
+.bk-card img {
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* Service cards */
+.services-card-item {
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+}
+.services-card-item:hover {
+  transform: translateY(-4px);
+}
+.services-card-item img {
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.services-card-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Review cards */
+.review-card {
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s ease;
+}
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.09);
+}
+
+/* Nav links */
+.nav-links a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: #b32e4e;
+  transition: width 0.25s ease;
+}
+.nav-links a:hover { color: #b32e4e !important; }
+.nav-links a:hover::after { width: 100%; }
+
+/* Buttons */
+.bk-btn-primary {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.bk-btn-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(179,46,78,0.35);
+}
+.bk-btn-secondary {
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.bk-btn-secondary:hover {
+  transform: scale(1.04);
+  background: #00211a !important;
+  color: #fff !important;
+}
+
+/* Footer social icons */
+.footer-social-icon {
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.footer-social-icon:hover {
+  transform: scale(1.12);
+  background: #b32e4e !important;
+}
+
+/* Menu page item cards */
+.menu-item-card {
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s ease;
+  border-radius: 4px;
+}
+.menu-item-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 42px rgba(0,0,0,0.13);
+}
+.menu-item-card .menu-img {
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid #e5e5e5;
+  position: relative;
+}
+.menu-item-card .menu-img img {
+  transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.menu-item-card:hover .menu-img img {
+  transform: scale(1.08);
+}
+.menu-item-card .menu-price {
+  transition: background 0.3s ease;
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(0,33,26,0.8);
+  color: #fff;
+  text-align: center;
+  padding: 6px 0;
+}
+.menu-item-card:hover .menu-price {
+  background: #b32e4e;
+}
+
+/* ── Shared container ── */
+.bk-container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ── Navbar ── */
+.nav-links   { display: none; }
+.nav-cta     { display: none; }
+.nav-burger  { display: flex; }
+
+/* ── Hero ── */
+.hero-mobile-img  { display: none; }
+.hero-desktop     { display: none; }
+.hero-mobile-text { display: flex; }
+
+/* ── Product / Occasion grid (mobile = 2-col grid) ── */
+.bk-card-scroll {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.bk-card-scroll .bk-card { width: 100% !important; flex-shrink: unset; }
+
+/* ── Menu page grid ── */
+.menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+/* ── Services ── */
+.services-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+/* ── About ── */
+.about-grid { display: grid; grid-template-columns: 1fr; }
+.about-img  { height: 240px; position: relative; }
+
+/* ── Reviews ── */
+.reviews-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+/* ── Footer ── */
+.footer-grid       { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.footer-brand      { grid-column: 1 / -1; }
+.footer-col-center { grid-column: 1 / -1; text-align: center; display: flex; flex-direction: column; align-items: center; }
+
+/* ── Mobile centering helpers ── */
+.mobile-center        { text-align: center; align-items: center; }
+.mobile-center-col    { text-align: center; align-items: center; }
+
+/* ── Headings scale ── */
+.h-hero  { font-size: 36px; line-height: 1.08; }
+.h-sec   { font-size: 28px; line-height: 1.1; }
+
+/* ─────────────────────────────────────
+   TABLET  ≥ 640px
+───────────────────────────────────── */
+@media (min-width: 640px) {
+  .bk-container { padding: 0 32px; }
+  .h-hero { font-size: 46px; }
+  .h-sec  { font-size: 36px; }
+  .hero-mobile-img { height: 300px; }
+  .services-grid { grid-template-columns: repeat(3, 1fr); }
+  .reviews-grid  { grid-template-columns: repeat(2, 1fr); }
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ─────────────────────────────────────
+   DESKTOP  ≥ 1024px
+───────────────────────────────────── */
+@media (min-width: 1024px) {
+  .bk-container { padding: 0 64px; }
+
+  /* Navbar */
+  .nav-links  { display: flex; align-items: center; gap: 32px; }
+  .nav-cta    { display: flex; align-items: center; gap: 16px; }
+  .nav-burger { display: none; }
+
+  /* Hero */
+  .hero-mobile-img  { display: none; }
+  .hero-mobile-text { display: none; }
+  .hero-desktop     { display: grid; }
+
+  /* Cards — switch to horizontal scroll */
+  .bk-card-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    scrollbar-width: none;
+    padding-bottom: 12px;
+  }
+  .bk-card-scroll::-webkit-scrollbar { display: none; }
+  .bk-card-scroll .bk-card {
+    width: 220px !important;
+    flex-shrink: 0;
+  }
+  .bk-card-occ { width: 250px !important; }
+
+  /* Services */
+  .services-grid { gap: 24px; }
+  .menu-grid { grid-template-columns: repeat(5, 1fr); gap: 20px; }
+
+  /* About */
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+    min-height: 560px;
+  }
+  .about-img { height: auto; min-height: 560px; }
+
+  /* Reviews */
+  .reviews-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  /* Footer */
+  .footer-grid  { grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .footer-brand { grid-column: auto; }
+
+  /* Headings */
+  .h-hero { font-size: 64px; }
+  .h-sec  { font-size: 54px; }
+
+  /* Reset mobile centering on desktop */
+  .mobile-center     { text-align: left; align-items: flex-start; justify-content: space-between; }
+  .mobile-center-col { text-align: left; align-items: flex-start; }
+  .footer-col-center { grid-column: auto; text-align: left; align-items: flex-start; }
+  .services-card-item { text-align: left; }
+}
